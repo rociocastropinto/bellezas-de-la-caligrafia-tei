@@ -1,0 +1,1411 @@
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng"
+  type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title type="main">BELLEZAS DE LA CALIGRAFIA</title>
+                <author>Ramón Stirling</author>
+                <respStmt>
+                    <resp>Transcription, normalization, encoding</resp>
+                    <name>Rocio Castro Pinto</name>
+                </respStmt>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>Digital Edition Seminar</publisher>
+                <pubPlace>Göttingen</pubPlace>
+                <date when="2025-08">August 2025</date>
+                <availability status="free">
+                    <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY
+                        4.0</licence>
+                    <p>This digital edition is made available for scholarly and educational use.</p>
+                </availability>
+            </publicationStmt>
+            <sourceDesc>
+                <bibl>
+                    <title>Bellezas de la caligrafía: Tratado completo y explicado de todas las
+                        clases de letra inglesa e italiana</title>
+                    <author>Stirling, Ramón</author>
+                    <publisher>Imprenta de J. M. de la Hija</publisher>
+                    <pubPlace>Madrid</pubPlace>
+                    <date when="1844">1844</date>
+                    <idno type="BNE">Biblioteca Nacional de España</idno>
+                </bibl>
+
+                <msDesc xml:id="phys">
+                    <msIdentifier>
+                        <settlement>Madrid</settlement>
+                        <repository>Biblioteca Nacional de España</repository>
+                        <idno type="BNE">Biblioteca Nacional de España</idno>
+                    </msIdentifier>
+                    <!-- este es el ornamiento de la primera pagina (pag 9) -->
+                    <physDesc>
+                        <decoDesc>
+                            <decoNote type="headpiece">
+                                <locus target="#page1"/> Ornamental headpiece and typographic
+                                flourishes framing the headings “PRIMERA PARTE” and “ESCRITURA
+                                INGLESA”. </decoNote>
+
+                            <decoNote type="decInit">
+                                <locus target="#page1"/> Highly decorated display lettering used for
+                                the heading “ESCRITURA INGLESA”. </decoNote>
+
+                            <decoNote type="lineFill">
+                                <locus target="#page1"/> Small ornamental divider line with
+                                flourishes below the main heading. </decoNote>
+                        </decoDesc>
+                    </physDesc>
+                </msDesc>
+            </sourceDesc>
+        </fileDesc>
+        <!-- aqui acaba el ornamento -->
+
+        <encodingDesc>
+            <projectDesc>
+                <p>This project is a scholarly digital edition of selected pages of the calligraphy
+                    book "Bellezas de la caligrafía" by Ramón Stirling (1844). The edition aims to
+                    reflect a modernized representation of the text while providing a framework for
+                    digital analysis and preservation.</p>
+            </projectDesc>
+            <editorialDecl>
+                <p>This digital edition is a <hi rend="bold">critical/modernized transcription</hi>.
+                    Editorial principles:</p>
+                <p><hi rend="bold">Normalization:</hi> Archaic Spanish spellings have been
+                    modernized (e.g. <choice>
+                        <sic>esplicacion</sic>
+                        <corr>explicación</corr>
+                    </choice>). Normalizations are encoded using the <gi>choice</gi> element, with
+                        <gi>sic</gi> for the original form and <gi>corr</gi> for the corrected one. </p>
+                <p><hi rend="bold">Glyphs and Abbreviations:</hi> Abbreviations and special forms
+                    are transcribed using <gi>abbr</gi> where applicable, with commentary if
+                    needed.</p>
+                <p><hi rend="bold">Corpus Scope:</hi> This edition presents two consecutive pages
+                    introducing Stirling’s pedagogical aims.</p>
+            </editorialDecl>
+            <tagsDecl>
+                <rendition xml:id="r-title" scheme="css"
+                    >font-weight:bold;font-size:120%;</rendition>
+                <rendition xml:id="r-bold" scheme="css">font-weight:bold;</rendition>
+                <rendition xml:id="r-orn" scheme="css">font-variant:small-caps;</rendition>
+                <rendition xml:id="r-bottom" scheme="css"
+                    >display:block;margin-top:0.5rem;</rendition>
+                <rendition xml:id="r-callig" scheme="css">letter-spacing:.02em;</rendition>
+            </tagsDecl>
+        </encodingDesc>
+
+        <profileDesc>
+            <langUsage>
+                <language ident="en">English</language>
+                <language ident="es">Spanish</language>
+            </langUsage>
+            <textClass>
+                <keywords scheme="topic">
+                    <term>calligraphy</term>
+                    <term>penmanship manuals</term>
+                    <term>19th century Spain</term>
+                </keywords>
+            </textClass>
+        </profileDesc>
+    </teiHeader>
+
+    <!-- Facsimiles -->
+    <facsimile>
+        <!-- PDF 9 → page 1 -->
+        <surface xml:id="page1" n="1">
+            <graphic url="9.pdf"/>
+        </surface>
+
+        <!-- PDF 10 → pages 2–3 -->
+        <surface xml:id="page2" n="2">
+            <graphic url="10.pdf"/>
+        </surface>
+        <surface xml:id="page3" n="3">
+            <graphic url="10.pdf"/>
+        </surface>
+
+        <!-- PDF 11 → pages 4–5 -->
+        <surface xml:id="page4" n="4">
+            <graphic url="11.pdf"/>
+        </surface>
+        <surface xml:id="page5" n="5">
+            <graphic url="11.pdf"/>
+        </surface>
+
+        <!-- PDF 13 → printed page 8, then title/ornamental plate with no printed number -->
+        <surface xml:id="page6" n="8">
+            <graphic url="13.pdf"/>
+        </surface>
+        <surface xml:id="page7" n="[1]">
+            <desc>Title/ornamental plate opening the calligraphy section; no page number printed
+                (supplied as [1]).</desc>
+            <graphic url="13.pdf"/>
+        </surface>
+
+        <!-- PDFs 22–24 → calligraphy plates (two-page spreads; right recto has the writing) -->
+        <surface xml:id="page8" n="10">
+            <desc>PDF 22 is a two-page spread; calligraphy on the right-hand recto; left is
+                blank/bleed-through.</desc>
+            <graphic url="22.pdf"/>
+        </surface>
+        <surface xml:id="page9" n="11">
+            <desc>PDF 23 is a two-page spread; calligraphy on the right-hand recto; left is
+                blank/bleed-through.</desc>
+            <graphic url="23.pdf"/>
+        </surface>
+        <surface xml:id="page10" n="12">
+            <desc>PDF 24 is a two-page spread; calligraphy on the right-hand recto; left is
+                blank/bleed-through.</desc>
+            <graphic url="24.pdf"/>
+        </surface>
+    </facsimile>
+
+
+    <!-- Introduction -->
+    <text>
+        <front xml:lang="en">
+            <div type="introduction">
+                <head>Editorial Introduction</head>
+
+                <div type="project-overview" n="1.1">
+                    <head>Project Overview</head>
+                    <p>This project provides a scholarly digital edition of some select pages of
+                            <persName>Ramón Stirling</persName>'s <title level="m">Bellezas de la
+                            caligrafía (1844)</title>. The goals are to produce a rigorous
+                        transcription of a significant calligraphy textbook in history and to
+                        represent that text for computational reuse in the Text Encoding Initiative
+                        (TEI). Encoding the work allows it to be read as pedagogy, material culture,
+                        and graphic design simultaneously, and to facilitate queries and
+                        visualizations that a print facsimile cannot provide.</p>
+
+                    <p>This edition comprises a ten-page corpus: six pages of the "Escritura
+                        inglesa" section (printed pp. 1–5 and 8), and four plates, the unnumbered
+                        ornamented title plate (where pagination restarts at "1") along with three
+                        copybook plates (printed pp. 10–12). Left-hand leaves of only bleed-through
+                        display are not transcribed; their images remain accessible through the
+                        facsimile links.</p>
+
+                    <p>The edition is <hi rend="#r-bold">semi diplomatic with light
+                            normalization</hi>. Historical spellings that reflect nineteenth century
+                        usage but do not change meaning—such as the preposition <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice>—are encoded with <gi>orig</gi>/<gi>reg</gi>. Clear misprints (for
+                        example, <choice>
+                            <sic>esplicacion</sic>
+                            <corr>explicación</corr>
+                        </choice> and <choice>
+                            <sic>ecsactitud</sic>
+                            <corr>exactitud</corr>
+                        </choice>) are recorded with <gi>sic</gi>/<gi>corr</gi>. Line end
+                        hyphenation is preserved in <gi>sic</gi> (with <gi>lb</gi> where relevant)
+                        and accompanied by a regularized, unbroken form in <gi>corr</gi>. Page and
+                        column structure are marked with <gi>pb</gi>/<gi>cb</gi>, and each page
+                        break points to the scanned page through <att>facs</att>. Repeating bottom
+                        inscriptions such as “Grabado por Giraud.” are treated as page furniture
+                        using <gi>fw</gi> with <att>type</att>="imprint" and
+                        <att>place</att>="bottom".</p>
+
+                    <p>Because the plates themselves teach through layout, each plate is represented
+                        both as an image (<gi>figure</gi>/<gi>graphic</gi>) and as text
+                            (<gi>lg</gi>/<gi>l</gi> for the calligraphic lines). A small ODD
+                        accompanies the edition to document the element and attribute inventory and
+                        to provide a minimal processing model: page and column breaks are made
+                        visible, captions are shown even without an image, notes with
+                            <att>place</att>="foot" render as footnotes, and when <gi>choice</gi>
+                        offers alternative readings the normalized form (<gi>reg</gi>/<gi>corr</gi>)
+                        is displayed by default while the original remains accessible.</p>
+
+                    <p>The value of the edition lies in access and method. TEI encoding clarifies
+                        Stirling’s progression of movements and exercises; distinguishes typography,
+                        ornament, and page furniture from textual content; and makes explicit the
+                        editorial decisions that are usually implicit in print. The result is a
+                        resource for students of palaeography and book history and a technical
+                        exemplar for representing copybook material in TEI without flattening its
+                        page logic.</p>
+
+                </div>
+
+                <!-- 2. Historical and Cultural Context -->
+                <div type="context" n="2">
+                    <head>Historical and Cultural Context</head>
+
+                    <div type="context-spain" n="2.1">
+                        <p>Calligraphy functioned as a useful skill and a decorative art of decorum
+                            and discipline in nineteenth-century Spain. The growing commercial and
+                            administrative work needed readable, uniform handwriting, whereas the
+                            Romantic ideology increased the value of beauty and ornament in written
+                            expression. This context encouraged the publication of textbooks that
+                            would merge pedagogy and aesthetics, providing alphabets, flourishes,
+                            and example compositions to be copied by students. <ref type="bibl"
+                                target="#britannica-copybooks">(Encyclopaedia Britannica, “Writing
+                                manuals and copybooks”)</ref>. </p>
+
+                        <p>As has been illustrated by studies of European copybooks, the nineteenth
+                            century saw overall flourishing of writing manuals; Spain was more than
+                            an equal part of this phenomenon. <ref type="bibl"
+                                target="#pennavolans-2020">(<persName>Sybille van Zuylen</persName>,
+                                Pennavolans, 2020)</ref>. These developments were driven by broader
+                            European movements reviving interest in elaborate script,
+                            contemporaneously alongside decorative ideals later seen in Arts and
+                            Crafts or Art Nouveau. In Spain, guides were employed to become part of
+                            national education reforms that worked toward enhancing literacy and
+                            making instruction uniform, producing books that not only taught
+                            handwriting but also taste. In this union of utilitarian requirement and
+                            creative aspiration, calligraphic models dictated Spanish literacy and
+                            worked toward modernizing culture. <ref type="bibl"
+                                target="#mec-ensenanza">(Ministerio de Educación, “Enseñanza de la
+                                caligrafía”)</ref>. </p>
+                    </div>
+
+                    <!-- 3. Book Content -->
+                    <div type="book-approach" n="2.2">
+                        <head>Book’s Content and Approach</head>
+                        <p><title level="m">Bellezas de la caligrafía</title> is simultaneously
+                            pedagogical treatise and critical intervention within practice, both
+                            guide for students and interested repudiation of conventional teaching.
+                            Stirling is against traditional pedagogy, which he accuses of yielding
+                            sloppy and "vicious" handwriting, and provides a more rational method
+                            directed to learning the correct 'movements' of hand and pen and not
+                            mere mechanical reproduction of forms.</p>
+                        <p><hi rend="#r-bold">Pedagogical innovations.</hi> Pedagogical inventions.
+                            Stirling outlines a series for children and adults both, involving
+                            movement practice, progressive exercise, and the incorporation of motor
+                            skills that must come together to produce firm lettering.</p>
+                        <p><hi rend="#r-bold">Technical suggestions.</hi> Technical prescriptions.
+                            The treatise offers technical prescriptions regarding instruments (e.g.,
+                            cutting quills, adopting metal nibs), posture in writing, and finger
+                            placement, as well as guidance on pressure and rhythm.</p>
+                        <p><hi rend="#r-bold">Exercises for progression.</hi> Exercises towards
+                            progression. The book moves from basic strokes to advanced calligraphic
+                            forms, and ultimately to elegant English and Italian writing. The sample
+                            here traces this pedagogical path and illustrates the way theory is
+                            brought to fulfillment as ultimate practice on the plates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div>
+                    <head>The Author: Ramón Stirling</head>
+                    <p>Ramón Stirling (Barcelona, 19th century) was a prominent Spanish calligrapher
+                        whose pedagogical works sought to modernize instruction in handwriting. His
+                            <title>Bellezas de la caligrafía</title> (1844) combines artistic models
+                        with practical instruction, offering a systematic approach to the teaching
+                        of script <ref type="bibl" target="#caruso2019">(Caruso 2019)</ref>. </p>
+
+                    <div type="editorial-principles" n="1.1">
+                        <head>Editorial Policies</head>
+
+                        <div type="policy" n="1.1.1">
+                            <head>What we normalized and why</head>
+                            <p>Routine nineteenth century spellings (for example, the preposition <choice>
+                                    <orig>á</orig>
+                                    <reg>a</reg>
+                                </choice>) are encoded with <gi>orig</gi>/<gi>reg</gi>. Genuine
+                                nonstandard forms or misprints (for example, <choice>
+                                    <sic>esplicacion</sic>
+                                    <corr>explicación</corr>
+                                </choice> and <choice>
+                                    <sic>ecsactitud</sic>
+                                    <corr>exactitud</corr>
+                                </choice>) use <gi>sic</gi>/<gi>corr</gi>. Line end hyphenation is
+                                preserved with <gi>lb</gi> inside <gi>sic</gi>, and a regularized
+                                unbroken form is supplied in <gi>corr</gi>. </p>
+                        </div>
+
+                        <div type="omissions" n="1.1.2">
+                            <head>What we deliberately omit</head>
+                            <p>Left pages in the scan that show only bleed through are not
+                                transcribed; ornaments are described in
+                                    <gi>facsimile</gi>/<gi>desc</gi> rather than reproduced
+                                graphically; layout is not diplomatically reconstructed for
+                                ornamental title pages. These choices are applied consistently
+                                across the corpus. </p>
+                        </div>
+
+                        <div type="layout-model" n="1.1.3">
+                            <head>How pages and columns are modeled</head>
+                            <p>Each printed page is marked by <gi>pb</gi> with <att>n</att> and
+                                linked to a <gi>surface</gi> via <att>facs</att>; columns use
+                                    <gi>cb</gi>. Repeating bottom credits (for example, “Grabado por
+                                Giraud.”) are page furniture encoded as <gi>fw</gi> with
+                                    <att>type</att>="imprint" and <att>place</att>="bottom". </p>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div>
+                <head>Work I: Composition and Publication Context</head>
+                <p><title>Bellezas de la caligrafía</title> The book appeared in Madrid in 1844 from
+                    the <orgName>Imprenta de J. M. de la Hija</orgName> for a diverse readership of
+                    teachers, advanced students, and masters of writing. It appears during a time
+                    when Spanish education was being rationalized and writing instruction becoming
+                    professionalized. In that context, Stirling presents calligraphy not just as
+                    ornament but as a pedagogical, disciplined craft to be learned through the
+                    repetition of movements and fully scripted exercises. Contemporary manuals
+                    across Europe shared the same objectives, but Stirling's is the unambiguously
+                    programmatic voice: he objects to copybook copying in principle and insists on
+                    the application of a method grounded in the mechanics of the hand. The work
+                    therefore treats the history of book and typography as well as the pedagogy
+                    history of nineteenth century Spain<ref type="bibl" target="#caruso2019">(Caruso
+                        2019)</ref>. </p>
+
+            </div>
+
+            <div>
+                <head>Work II: Form, Genre, Content, and Sources</head>
+
+
+                <p>The book combines instructional text and a series of practical and ornamental
+                    plates. The text addresses posture, grip, tools, and most of all the restricted
+                    movements that produce firm lines and curves. The plates then provide model
+                    words and verses in English round hand, and then an Italian hand, for students
+                    to progress from individual strokes to connected script. An ornamental title
+                    plate leads off the series as a pictorial introduction to the set of
+                    copybooks.</p>
+
+
+                <p>The book combines instructional text and a series of ornament and utility plates.
+                    Text addresses posture, grip, instrument, and above all the constrained
+                    movements that produce steady lines and curves. Plates then display model words
+                    and verses in English round hand, and later an Italian hand, for students to
+                    progress from basic strokes to fluent writing. An ornamented title plate comes
+                    before the series as a pictorial introduction to the copybook series. </p>
+
+
+            </div>
+
+            <div>
+                <head>Text: Editorial Principles</head>
+
+                <p>The transcription is synchronized with the facsimiles by page breaks in the body
+                    text. Each page is modeled as a <gi>surface</gi> identified by <att>xml:id</att>
+                        (<code>page1</code> to <code>page10</code>) and referenced with <gi>pb</gi>
+                    in the body (for example, <code>&lt;pb facs="#page1" n="1"/&gt;</code>). Printed
+                    pagination restarts at the beginning of the calligraphy section, so our
+                        <code>page7</code> carries the printed number “1”. Columns, when present,
+                    are marked with <gi>cb</gi>.</p>
+
+                <p>The edition is semi diplomatic with light normalization. Routine nineteenth
+                    century spellings that do not change meaning (for example, the preposition <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice>) are encoded with <gi>orig</gi>/<gi>reg</gi>. Clear misprints are
+                    recorded with <gi>sic</gi>/<gi>corr</gi>. Line end hyphenation is preserved
+                    using <gi>lb</gi> inside <gi>sic</gi>, with an unbroken regularized form in
+                        <gi>corr</gi>. Small capitals and italics are retained using <gi>hi</gi>;
+                    headings are given as <gi>head</gi>; repeating bottom inscriptions such as
+                    “Grabado por Giraud.” are treated as page furniture with <gi>fw</gi>
+                        (<att>type</att>="imprint", <att>place</att>="bottom").</p>
+
+                <p>For plates, the image is provided with <gi>figure</gi>/<gi>graphic</gi> and a
+                    descriptive <gi>figDesc</gi>; when the calligraphic text on a plate is
+                    transcribed, it is encoded as a group of lines with <gi>lg</gi>/<gi>l</gi> to
+                    reflect the teaching layout. Left pages that show only bleed through are not
+                    transcribed, but the scans remain accessible through the <att>facs</att>
+                    links.</p>
+
+
+
+            </div>
+
+            <div>
+                <head>Footnotes</head>
+                <p>Editorial footnotes explain normalizations and occasional interpretive choices.
+                    They appear where relevant with <att>place</att>="foot". Repeated notes (for
+                    example, the preposition <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice>) point to a single canonical entry using <gi>ptr</gi>. Notes that
+                    describe ornaments or printer’s imprints are kept brief and point back to the
+                    relevant <gi>surface</gi> description in the <gi>facsimile</gi> section.</p>
+
+            </div>
+
+        </front>
+
+        <!-- PAGE 1 -->
+        <body xml:lang="es">
+            <pb facs="#page1" n="1"/>
+            <div type="chapter" xml:id="part1">
+                <head>PRIMERA PARTE</head>
+                <head type="section">ESCRITURA INGLESA.</head>
+
+                <p>Todos los tratados de letra inglesa que se han publicado hasta el día tanto en
+                    Europa como en América han tenido los objetos siguientes:</p>
+
+                <list>
+                    <item>1º Reformar la letra de los adultos por un método breve.</item>
+                    <item>2º Enseñar a los niños por los sistemas antiguos con muy pocas
+                        modificaciones.</item>
+                </list>
+
+
+                <p>Por demás es hablar de aquellos sistemas cuyos autores los han publicado sin <choice>
+                        <sic>esplicacion</sic>
+                        <corr>explicación</corr>
+                    </choice>
+                    <note xml:id="note-expl" place="foot" n="1">The original prints “esplicacion”
+                        without accent; here normalized to “explicación”.</note>, pues que
+                    faltándoles este requisito esencial, presentan poca utilidad. En cuanto <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice> los métodos breves todos convienen en que no son adaptables <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> la primera edad, atendido a que las
+                    reglas consignadas en los mismos solo sirven para reformar las escrituras que,
+                    enseñadas por sistemas antiguos, adolecían de vicios. Reconocer esta verdad es
+                    confesar que son malos los sistemas que se siguen en los establecimientos de
+                    instrucción primaria tanto en España como en el <choice>
+                        <sic>estrangero</sic>
+                        <corr>extranjero</corr>
+                    </choice>
+                    <note place="foot" n="3">The original prints “estrangero” with “s”; here
+                        normalized to “extranjero”.</note>. Para conciliar, pues, ambos extremos es
+                    necesario mejorar estos sistemas, y apropiarlos a la infancia. Tal <choice>
+                        <sic>fué</sic>
+                        <corr>fue</corr>
+                    </choice>
+                    <note place="foot" n="4">The original prints “fué” with accent on the final
+                        vowel; here normalized to “fue”.</note> mi objeto al componer el presente
+                    curso de caligrafía, <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> cuyo fin he dedicado largas vigilias no
+                    solo <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> conseguir la belleza de la construcción
+                    de <!-- column jump to the right column -->
+                    <cb n="2"/> las letras, sino también a presentar un método que estuviese al
+                    alcance de todos, dando buena disposición a los que parecen no tenerla, y
+                    asegurando una letra veloz y elegante que respondiese a las necesidades del
+                    comercio, para destruir así la falsa idea de que la letra inglesa es
+                    ininteligible. </p>
+
+                <p>Semejante <choice>
+                        <sic>preocupacion</sic>
+                        <corr>preocupación</corr>
+                    </choice>
+                    <note place="foot" n="5">The original prints “preocupacion” without accent; here
+                        normalized to “preocupación”.</note> nace de que habiéndose generalizado
+                    esta escritura, muchos se apresuraron a anunciarse como profesores, sin calcular
+                    que para enseñar es menester no solo haber aprendido, sino <choice>
+                        <sic>tambien</sic>
+                        <corr>también</corr>
+                    </choice>
+                    <note place="foot" n="6">The original prints “tambien” without accent; here
+                        normalized to “también”.</note> saber transmitir sus conocimientos. Estos
+                    empíricos destruyeron la tolerable letra de los que <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> ellos se confiaran, sustituyéndoles
+                    otra que no estando cimentada en principios ciertos acabó por no entenderse; y
+                    no podía ser de otra manera porque esos hombres, faltos de conocimientos,
+                    ignorantes de un buen sistema y de la verdadera fisonomía de la escritura
+                    inglesa, adaptaron <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> las letras un falso claro-oscuro con lo
+                    que, fascinando la vista de aquellos que no eran conocedores, los hicieron
+                    víctimas de pomposas promesas. </p>
+
+                <p>El público ignora que la mayor parte de los mejores pendolistas han sido <choice>
+                        <sic>comunmente</sic>
+                        <corr>comúnmente</corr>
+                    </choice>
+                    <note place="foot" n="7">The original prints “comunmente” without accent; here
+                        normalized to “comúnmente”.</note> los que han escrito peor cuando lo han
+                    hecho con rapidez, y esto consiste en que los movimientos de los dedos están
+                    diametralmente opuestos en la formación de las letras entre la escritura pausada
+                    y la cursiva. </p>
+            </div>
+
+            <!-- PAGE 2 -->
+            <pb facs="#page2" n="2"/>
+            <fw type="runningHead" place="top">ESCRITURA INGLESA.</fw>
+            <div type="chapter" xml:id="part2">
+
+                <cb n="1"/>
+                <p>Ningún autor se ha atrevido <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> manifestar esta verdad, quizás por
+                    ignorar la diferencia que va en el modo de conducir la mano entre una y otra
+                    escritura. De esta falta nace que el niño aprende en la escuela <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> escribir una letra detenida y cuando
+                    sale de ella <choice>
+                        <sic>ó</sic>
+                        <corr>o</corr>
+                    </choice>, o cuando en la misma toma alguna apuntación, si trata de escribir un
+                    poco aprisa, solo hace garabatos. Mucho contribuyen también la preocupación y
+                    exigencia de algunos padres, los cuales quieren ver rápidos progresos, que no
+                    siendo obtenidos científicamente no responden <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> la necesidad que de la escritura debe
+                    exigirse, que es escribir bien y con velocidad. Erróneo es el que estos padres
+                    aspiren <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> semejantes adelantos, que nada útil
+                    producen en la primera edad, y sí un perjuicio para toda la vida; pues dejando
+                    viciar la tierna mano de un niño, que antes de aprender <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> formar letras debe saber cómo
+                    conducirla y llevar la pluma, difícilmente <choice>
+                        <sic>despues</sic>
+                        <corr>después</corr>
+                    </choice> se le pueden quitar aquellos vicios. Cuantos y cuantos son los que
+                    dicen, que siendo niños escribían en la escuela muy bien, y <choice>
+                        <sic>despues</sic>
+                        <corr>después</corr>
+                    </choice> se echó <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> perder su letra, por manera que en el
+                    día forman caracteres apenas <choice>
+                        <sic>inte-<lb/>ligibles</sic>
+                        <corr>inteligibles</corr>
+                    </choice>. Persuádanse estos de que si su letra se ha desbaratado, ha sido
+                    resultado del producto que debía dar la mala enseñanza que tuvieron. La
+                    exigencia que se acaba de manifestar hace que en la mayor parte de las escuelas
+                    no solo no se atienda <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> los movimientos que deben conducir la
+                    mano, sino que ni tan solo se observe la manera de tomar la pluma, su único
+                    objeto se limita <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> que la letra parezca bien, sin reparar
+                    en si está hecha <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> pedazos <choice>
+                        <sic>ó</sic>
+                        <corr>o</corr>
+                    </choice> retocada, todo es para ellos indiferente, con tal que la plana haga
+                    buen efecto <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> la vista. Los padres quedan contentos,
+                    los niños perjudicados y algunos preceptores creyendo que ya han cumplido con su
+                    obligación. Este modo de enseñar es vicioso, es falso, y sus resultados deben
+                    ser facticios. Otra observación hay que hacer: ¿de qué utilidad son en la edad
+                    infantil los progresos precipitados en la escritura? Con fundamento opinamos que
+                    de ninguno, porque el niño pasa hasta los siete <choice>
+                        <sic>ú</sic>
+                        <corr>u</corr>
+                    </choice> ocho años sin que tenga que valerse de su letra para tomar apuntes de
+                    las lecciones que recibe. Pues bien, si de nada hasta entonces le sirve la
+                    escritura ¿ <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> qué, se repite, precipitarlo? De los
+                    primeros años vale más que pase cuatro <choice>
+                        <sic>ó</sic>
+                        <corr>o</corr>
+                    </choice> seis meses, según su aplicación en aprender <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> saber llevar la pluma, la postura del
+                    cuerpo, <!-- column break -->
+                    <cb n="2"/> la de la mano y demás necesario que le dé una buena disposición,
+                    cuyo logro obtendrá ocupándole en tirar paralelas y demás ejercicios
+                    preparatorios, únicos conducentes <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> la perfección de una escritura elegante <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> la par que veloz. Entonces y no antes
+                    es cuando puede emprender los rudimentos de las letras, y profesor y discípulo
+                    tendrán una ventaja, aquel en no verse obligado <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> repetir siempre las mismas
+                    instrucciones que son las que facilitan la disposición, y los alumnos podrán
+                    fijar todo su cuidado en la constructura caligráfica sin tener que pararse en la
+                    primera parte elemental de la que penden los progresos de la escritura cursiva.
+                    Bajo estos principios se halla basado mi Sistema y <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> pesar de la larga experiencia que tenía
+                    en la enseñanza de las escrituras antiguas y modernas, desconfiando de mí mismo,
+                    quise antes de la publicación del presente método asegurarme de su resultado, y
+                    para esto lo puse en práctica, valiéndose de aquellos en quienes yo mismo no
+                    había podido lograr ventajas por otros sistemas, y las obtuve por el presente
+                    tratado. Los Colegios de esta Capital, en donde se ha ensayado con felices
+                    resultados, son la garantía que presento al público, y sí, como lo espero, la
+                    juventud continúa sacando la utilidad que le ha reportado hasta aquí, quedará
+                    toda mi <choice>
+                        <sic>ambicion</sic>
+                        <corr>ambición</corr>
+                    </choice> satisfecha y premiado el tiempo que en ella he invertido. </p>
+            </div>
+
+            <div type="section" xml:id="corte-pluma">
+                <head>SOBRE EL CORTE DE LA PLUMA.</head>
+                <p>Antes de entrar en la <choice>
+                        <sic>esplicacion</sic>
+                        <corr>explicación</corr>
+                    </choice><ptr target="#note-expl"/> de este punto, debo advertir que muchos le
+                    han tratado ya; pero con poca utilidad por cuanto este arte se adquiere <choice>
+                        <sic>mas</sic>
+                        <corr>más</corr>
+                    </choice>
+                    <note xml:id="note-mas" place="foot" n="9">The original prints “mas” without
+                        accent; here normalized to “más”.</note> bien con la observación, imitación <choice>
+                        <sic>v</sic>
+                        <corr>y</corr>
+                    </choice>
+                    <note xml:id="note-v" place="foot" n="12">The original uses “v” as the
+                        conjunction; here normalized to “y”.</note> y práctica que con <choice>
+                        <sic>esplicaciones</sic>
+                        <corr>explicaciones</corr>
+                    </choice><ptr target="#note-expl"/>; pues se trata de un sistema puramente
+                    mecánico. Sin embargo, como no sea siempre fácil poderse procurar esta enseñanza
+                    al lado de un buen profesor, y siendo el acertado corte de la pluma lo primero
+                    que se necesita para formar una escritura elegante, daré las instrucciones <choice>
+                        <sic>mas</sic>
+                        <corr>más</corr>
+                    </choice><ptr target="#note-mas"/> exactas que me han <choice>
+                        <sic>sujerido</sic>
+                        <corr>sugerido</corr>
+                    </choice>
+                    <note xml:id="note-suj" place="foot" n="11">The original prints “sujerido” with
+                        j; here normalized to “sugerido”.</note> el estudio y la <choice>
+                        <sic>practica</sic>
+                        <corr>práctica</corr>
+                    </choice>
+                    <note xml:id="note-practica" place="foot" n="10">The original prints “practica”
+                        without accent; here normalized to “práctica”.</note>, para proporcionar al
+                    arte todo el desarrollo de que me parece susceptible. </p>
+            </div>
+
+            <!-- PAGE 3 -->
+            <pb facs="#page3" n="3"/>
+            <fw type="runningHead" place="top">ESCRITURA INGLESA.</fw>
+            <div type="chapter" xml:id="part3">
+
+                <!-- Column 1 -->
+                <p>Lo primero que debe procurarse es un buen cortaplumas inglés, destinado <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> su propio uso; pues cualquiera otra
+                    cosa que con él se corte embota su filo y le imposibilita para cortar una pluma
+                    con limpieza. La hoja debe ser estrecha para que entre bien en la pluma; el lado
+                    derecho «(que va debajo en el acto de cortar)» algo <choice>
+                        <sic>convecso</sic>
+                        <corr>convexo</corr>
+                    </choice>, por ser la forma que se adapta mejor <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> los diferentes movimientos que ha de
+                    ejecutar el cortaplumas. Creen muchos que es necesario mandado vaciar cuando
+                    nuevo; siendo así que no hay nada más <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> propósito para inutilizarle. El buen
+                    cortaplumas nunca está en mejor estado que cuando sale de la tienda, y para
+                    conservarlo al embotarse basta pasarlo por una correa que esté preparada con la
+                    pasta mineral. </p>
+
+                <p>Las plumas no deben pecar ni por demasiado recias, ni por demasiado blandas;
+                    elíjanse las que entre nosotros llevan el distintivo del número 10. Antes era
+                    señal característica de su buena calidad su transparencia; mas en el día los que
+                    hacen este comercio han sabido hallar un medio para darles diafanidad y brillo,
+                    sin que por esto mejoren su calidad. De todos modos este requisito se hace
+                    necesario para su buen uso, por cuanto su opacidad prueba que han sido
+                    arrancadas antes de tiempo, en cuyo caso no son servibles. Las condiciones de
+                    una buena pluma son cañón largo y barbas estrechas, cuyo arranque empiece más
+                    arriba del cañón. <choice>
+                        <sic>Esplicados</sic>
+                        <corr>Explicados</corr>
+                    </choice><ptr target="#note-expl"/> estos preliminares que me han parecido
+                    necesarios, pasemos al corte de la pluma. </p>
+
+                <p>Entre los dedos pulgar, índice y del corazón de la mano izquierda se coloca la
+                    pluma en estado seco con el lomo arriba: el cortaplumas entre los cuatro dedos
+                    de la mano derecha, afianzándolo con el del corazón y el anular, ayudando con
+                    ligera presión el índice y el meñique «(Véase la lámina 2, posición para los
+                    cortes. 1. 3. 4. 5.)». El filo de la hoja se dirige hácia el estremo del cañón
+                    de la pluma, y se da un pequeño corte. Luego se vuelve el cortaplumas, se
+                    introduce su punta en el hueco del cañón, afianzándola en la pared inferior del
+                    mismo, y levantando la mano se hace una pequeña hendidura en el borde de la
+                    parte superior (fig. 1.). Se toma después otra pluma, <choice>
+                        <sic>ó</sic>
+                        <corr>o</corr>
+                    </choice> bien el punzón que hay en el estremo del mango de algunos cortaplumas
+                    y se introduce en el cañón de la pluma cortada, se hace un movimiento igual al
+                    que se ha hecho con el cortaplumas y se prolonga la hendidura, cuya extensión
+                    debe limitar el dedo pulgar de la mano izquierda, apoyándose sobre el punto del
+                    cañón, de donde no se quiere que pase la abertura (fig. 2.); pues sin la
+                    concurrencia de este dedo la pluma quedaría hendida más allá de lo que uno se ha
+                    propuesto. En este caso se vuelve la pluma, el cortaplumas recobra su primera
+                    posición, y <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> la altura de cerca de una pulgada se
+                    hace un corte curvilíneo (fig. 3.). Luego se ladea la pluma, girando entre los
+                    dedos que la sostienen, y se hace el primer gavilán (fig. 4.). No se pasará <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> hacer el del lado opuesto, hasta que
+                    aquel quede del todo concluido. Igual mecanismo se necesita para el segundo.
+                    Vuélvese otra vez la pluma sujetando su cañón entre el índice y el del medio, y
+                    se colocan las puntas de los gavilanes encima de la uña (posición para el corte
+                    de los puntos fig. 6) <choice>
+                        <sic>ó</sic>
+                        <corr>o</corr>
+                    </choice> bien se introduce el cañón de una pluma entera en el de la cortada
+                    (fig. 7) y en entrambos casos se hace un corte diagonal lo más fino posible en
+                    la última estremidad de los dos puntos; haciendo de manera que en el acto de
+                    escribir quede hácia fuera el punto más largo. Cortada de este modo, ofrece más
+                    perfil y los inconvenientes que algunos atribuyen al corte desigual de los
+                    puntos no deben achacarse sino <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> la mala posición que dan <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> la mano y pluma. </p>
+
+                <!-- Column 2 -->
+                <cb n="2"/>
+
+                <p>Después de haber escrito se ha de tener particular cuidado en no dejar la pluma
+                    en el tintero <note xml:id="note-tintero" place="foot" n="13">El mejor tintero
+                        es el de cristal: debe contener tinta líquida.</note> y en enjugarla bien,
+                    porque de lo contrario se abre con facilidad y sufre menoscabo. Si después de
+                    haberla retocado queda su hendidura corta y se quiere prolongarla, se adoptará
+                    la misma posición que hemos <choice>
+                        <sic>esplicado</sic>
+                        <corr>explicado</corr>
+                    </choice><ptr target="#note-expl"/> relativamente <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> su modo de hacerla, con solo la
+                    diferencia de que en vez del otro cañón que la abre, puede emplearse la uña del
+                    pulgar de la mano derecha. Verificada esta prolongación se vuelven <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> hacer los gavilanes según las
+                    instrucciones dadas. </p>
+
+                <p>Cuando la calidad de la pluma es mala, no queda fina la hendidura <choice>
+                        <sic>v</sic>
+                        <corr>y</corr>
+                    </choice> presenta dientes <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> manera de sicrrecilla. En este caso se
+                    debe desechar, porque sería ocioso esperar de ella buenos… </p>
+            </div>
+
+
+            <!-- PAGE 4 -->
+            <pb facs="#page4" n="4"/>
+            <fw type="runningHead" place="top">ESCRITURA INGLESA.</fw>
+            <div type="chapter" xml:id="part4">
+
+                <!-- Primera columna -->
+                <p>…perfiles. Si fuese gruesa de casco, se rebajará el cañón con el lomo del
+                    cortaplumas, y se descarnará el extremo de los puntos, <choice>
+                        <sic>ó</sic>
+                        <corr>o</corr>
+                    </choice> se redondeará la lengüeta que va <choice>
+                        <sic>hácia</sic>
+                        <corr>hacia</corr>
+                    </choice> fuera. </p>
+
+                <div type="subsection" xml:id="plumas-metalicas">
+                    <head>DE LAS PLUMAS METÁLICAS.</head>
+
+                    <p>Estas plumas proporcionan ventaja al arte de escribir por la razón siguiente.
+                        La pluma de ave <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> más de la dificultad en saberla
+                        cortar bien, tiene que retocarse muy <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> menudo, lo que ocasiona un cambio
+                        en la escritura, inconveniente que desaparece con la pluma metálica, pues
+                        con esta se escribe varios días sin necesidad de cambiarla. En los colegios <choice>
+                            <sic>v</sic>
+                            <corr>y</corr>
+                        </choice> escuelas en particular como son numerosas las clases es donde se
+                        saca mayor provecho, pues el tiempo que el profesor emplea en cortar y
+                        retocar la pluma puede utilizarlo en demostraciones útiles en ventaja de la
+                        enseñanza. Algunos suponen que la pluma de acero pone la mano pesada, que
+                        rasga el papel, y que salpica, mas <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> esto contestaremos que en vez de
+                        dar pesadez <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> la mano, la aligera por la misma
+                        razón de que si se lleva pesada puede rasgar el papel. En cuanto <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> salpicar, consiste en que no se
+                        conoce la diferencia que hay en la manera de llevar la pluma metálica. En
+                        esta debe tenerse particular cuidado en ponerla más baja según la dirección
+                        que sigue la de la palabra articulación (lám. n° 2). De este modo la pluma
+                        dejará de salpicar. </p>
+
+                    <p>Cuando se va <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> escribir con pluma que no se ha
+                        usado, se humedece con la lengua <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> fin de que tome mejor la tinta, y
+                        para que no se eche <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> perder es necesario secarla, <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> cuyo objeto al concluir se limpiará
+                        con cuidado con un trapo de algodón que es el que mejor chupa, y así no se
+                        oxida. De esto se deduce que si la pluma metálica es de buena calidad debe
+                        preferirse <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> la de ave. </p>
+
+                    <fw type="ornament">§</fw>
+
+                    <p>La mesa puede ser horizontal, <choice>
+                            <sic>ó</sic>
+                            <corr>o</corr>
+                        </choice> inclinada; pero de todos modos debe estar arreglada <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> proporción de la altura del
+                        asiento. Se conocerá que lo es, si sentado el que escribe y apoyado su brazo
+                        izquierdo en la mesa no tiene </p>
+
+                    <!-- Segunda columna -->
+                    <cb n="2"/>
+
+                    <p>que violentar el hombro derecho; circunstancia que perjudicaría los
+                        movimientos del brazo. El cuerpo no tocará <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> la mesa, debiendo descansar sobre
+                        el brazo izquierdo, que es su verdadero punto de apoyo; con esto el brazo
+                        derecho queda enteramente libre. Sentado, pues, y con la cabeza alta, las
+                        piernas se colocan en dirección oblicua, igual al caído de la letra. Los que
+                        han aprendido <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> escribir por métodos antiguos
+                        suelen sentarse presentando todo el pecho frente de la mesa, en cuya
+                        posición se apoyan demasiado sobre el brazo derecho, sacando el codo <choice>
+                            <sic>hácia</sic>
+                            <corr>hacia</corr>
+                        </choice> fuera lo cual les obliga <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> hacer trazar <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> la pluma letras en sentido opuesto
+                        al oblicuado de la escritura, y entonces la pluma salpica. </p>
+
+                    <p>El papel debe colocarse en dirección paralela <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> los bordes de la mesa, y su ángulo
+                        izquierdo en la línea de la cadera derecha. La mano izquierda lo sujetará, y
+                        el brazo estará paralelo al borde de la mesa, <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> distancia de cuatro <choice>
+                            <sic>ó</sic>
+                            <corr>o</corr>
+                        </choice> cinco pulgadas. El derecho lo estará con las partes laterales del
+                        papel (véase la lámina n° 3) entrado en la mesa sobre una tercera parte,
+                        rozando solamente. </p>
+
+                    <p>El papel se subirá de cuando en cuando para que los brazos no tengan que
+                        mudar de posición de una manera notable. La mano debe sostenerse sobre el
+                        anular y el meñique, que no consienten el contacto de la muñeca con la mesa <choice>
+                            <sic>ó</sic>
+                            <corr>o</corr>
+                        </choice> el papel (fig. A). Estos dos dedos resbalan lijeramente para que
+                        mano y pluma conserven siempre la posición misma (1). Para estar esta bien
+                        colocada debe pasar un poco más abajo de la primera articulación del índice,
+                        y <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> punto de descubrirse la parte
+                        interior que está en contacto con el papel; más alta encontraría resistencia
+                        al bajar; más baja al subir, salpicando en entrambos casos. Tiene su
+                        dirección al hombro derecho y <choice>
+                            <orig>á</orig>
+                            <reg>a</reg>
+                        </choice><ptr target="#note-a-general"/> medida que traza las letras, va
+                        separándose paralelamente, y está sostenida por los dedos pulgar, índice y
+                        medio: los dos últimos especialmente el medio. </p>
+
+                    <note xml:id="note-colocacion" place="foot" n="14"> También pueden colocarse los
+                        dedos inferiores de otro modo del que presenta la lámina en la figura A. El
+                        meñique rozando con el papel y el anular algo encorvado, sosteniéndose entre
+                        uña y carne del meñique. Esta manera de sentar la mano le quita parte de su
+                        fuerza, y de consiguiente quedando esta más lijera, la letra corrida se
+                        verifica con mayor soltura. </note>
+                </div>
+            </div>
+
+
+            <!-- PAGE 5 -->
+            <pb facs="#page5" n="5"/>
+            <fw type="runningHead" place="top">ESCRITURA INGLESA.</fw>
+            <div type="chapter" xml:id="part5">
+
+                <!-- Columna 1 -->
+                <p>… muy tendidos, apoyándose este entre uña y carne, pues si solo se apoyase en la
+                    yema, no tendría fuerza igual para dar el grueso que requiere la letra. El
+                    pulgar algo doblado <choice>
+                        <sic>hácia</sic>
+                        <corr>hacia</corr>
+                    </choice>
+                    <note place="foot" n="15">The original prints “hácia” with accent; here
+                        normalized to “hacia”.</note> fuera un poquito más bajo de la tercera
+                    articulación del índice. </p>
+
+                <!-- Use FIGURE instead of a nested DIV -->
+                <figure xml:id="lamina-3">
+                    <head>LÁMINA Nº 3.</head>
+                    <figDesc><hi rend="italic">Movimiento del codo (A).</hi></figDesc>
+                </figure>
+
+                <p>Bien penetrado de las advertencias anteriores se pasa <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> ejecutar las paralelas horizontales N°.
+                    1; consérvese la misma postura de mano sin levantar la pluma desde el principio
+                    hasta el fin de la línea, y por este medio se logrará el movimiento del codo.
+                    Estas líneas, así como los demás principios, se formarán muy despacio. Cuando se
+                    ejecutan con <choice>
+                        <sic>ecsactitud</sic>
+                        <corr>exactitud</corr>
+                    </choice>
+                    <note place="foot" n="16">The original prints “ecsactitud”; here normalized to
+                        “exactitud”.</note> las instrucciones relativas al primer ejercicio, se pasa
+                    al siguiente: este empieza en la parte derecha del papel haciendo las curvas
+                    hasta el <choice>
+                        <sic>estremo</sic>
+                        <corr>extremo</corr>
+                    </choice>
+                    <note place="foot" n="17">The original prints “estremo”; here normalized to
+                        “extremo”.</note>, <choice>
+                        <sic>dirijase</sic>
+                        <corr>diríjase</corr>
+                    </choice>
+                    <note place="foot" n="18">The original prints “dirijase” without accent on the
+                        “i”; here normalized to “diríjase”.</note>
+                    <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> la parte derecha en línea recta
+                    horizontal, y sin levantar la mano vuélvase <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> retroceder como antes y hágase esto
+                    consecutivamente mientras la pluma pinte. </p>
+
+                <p><hi rend="italic">Movimiento de la muñeca.</hi></p>
+
+                <p>El movimiento que constantemente debe usarse en la escritura cursiva es el de
+                    muñeca; suficiente para alcanzar hasta el <choice>
+                        <sic>estremo</sic>
+                        <corr>extremo</corr>
+                    </choice>
+                    <note place="foot" n="19">The original prints “estremo”; here normalized to
+                        “extremo”.</note> de un nombre por largo que sea, sobre todo si se atiende <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> que queriendo formar con <choice>
+                        <sic>ecsactitud</sic>
+                        <corr>exactitud</corr>
+                    </choice>
+                    <note place="foot" n="20">The original prints “ecsactitud”; here normalized to
+                        “exactitud”.</note> la a, c, d, g, q, y hasta la o, tiene que levantarse la
+                    pluma, y <choice>
+                        <sic>escusado</sic>
+                        <corr>excusado</corr>
+                    </choice>
+                    <note place="foot" n="21">The original prints “escusado”; here normalized to
+                        “excusado”.</note> es decir lo mucho que en un escrito juegan estas letras.
+                    Las paralelas horizontales se ejecutarán de la longitud que manifiesta el modelo
+                    N°. 2, y después de cada una se levantará el brazo para adelantarlo y volverlo <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> apoyar como antes con mucha ligereza. </p>
+
+                <!-- Columna 2 -->
+                <cb n="2"/>
+
+                <p>Después se pasará <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> la práctica del movimiento de los dedos
+                    de derecha <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> izquierda N° 3, y en seguida al de
+                    izquierda <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> derecha N° 4. Sigue luego la
+                    combinación de los dos movimientos anteriores sin levantar la pluma. Esta
+                    combinación practíquese dando movimiento <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> todo el brazo, y para que el discípulo
+                    lo obtenga, obligúesele <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> formar los óvalos en tamaño grande, <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> fin de que no pueda alcanzar <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> los extremos por solo el movimiento de
+                    los dedos. Falta el último ejercicio que es el movimiento de los dedos y
+                    antebrazo, el cual se obtiene por medio de eses largas, formadas en columna y
+                    sin levantar la pluma desde el principio del papel hasta su <choice>
+                        <sic>estremo</sic>
+                        <corr>extremo</corr>
+                    </choice>
+                    <note place="foot" n="22">The original prints “estremo”; here normalized to
+                        “extremo”.</note>. Debe advertirse que para el logro de esto, necesario es
+                    que el extremo inferior del papel esté colocado en la mesa <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> distancia de un palmo del borde de la
+                    misma. </p>
+
+                <p>Aquí concluye la práctica de los movimientos, en donde puede prescindirse algo de
+                    la semejanza al modelo, mas no de la manera de llevar la pluma y demás que se ha
+                    dicho, principios sin los cuales es imposible escribir bien y con soltura.
+                    Éntrase ahora <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> las partes de letra con los movimientos
+                    que le son propios. El primer principio hace referencia al ejercicio primero con
+                    el cuarto (como se verá por la numeración) apretando la pluma en el lado derecho
+                    con lo que se obtiene el primer rudimento de la <hi rend="italic">m</hi>. El
+                    segundo es el movimiento de la muñeca (A) y por esto se divide el renglón en
+                    tres partes. El tercero es el mismo de la primera parte de la <hi rend="italic"
+                        >m</hi> siguiendo el movimiento primero, con la diferencia que desde el
+                    arranque de abajo forma una línea curvo-alto hasta encontrar la segunda pierna.
+                    En la escritura se conocen solo dos perfiles, uno curvo-alto y otro curvo-bajo.
+                    Al primero se le llama perfil de <hi rend="italic">m</hi> y al segundo perfil de
+                        <hi rend="italic">i</hi>. El perfil de división tal como entre una <hi
+                        rend="italic">i</hi> y una <hi rend="italic">m</hi> es la reunión de los
+                    dos: la mitad inferior es curvo-bajo, y la mitad superior curvo-alto. </p>
+
+                <p>Cesa aquí para la escritura cursiva el movimiento del codo relativo <choice>
+                        <orig>á</orig>
+                        <reg>a</reg>
+                    </choice><ptr target="#note-a-general"/> las mismas. </p>
+
+                <!-- Notas -->
+                <note xml:id="note-a-general" place="foot"> Throughout the text, the preposition “á”
+                    is normalized to “a”. </note>
+
+                <note xml:id="note-a-practica" place="foot" n="23"> The original prints “Movimiento
+                    del codo (A)” with footnote: “La práctica de cada ejercicio en un niño que
+                    empiece á escribir deberá ser á lo menos de cinco á diez días. El particular
+                    cuidado que debe tener el profesor será no dejarle viciar en lo más mínimo la
+                    posición de la mano, brazo, y demás anteriormente esplicado.” Here normalized to
+                    modern spelling. </note>
+
+                <note xml:id="note-a-regla" place="foot" n="24"> The original prints “(A) Regla
+                    interesantísima…”: “Siempre que tenga que ejecutarse una distancia por pequeña
+                    que sea de izquierda á derecha para unir las letras, los dedos de debajo, que es
+                    lo mismo que decir la muñeca, recorrerán aquel espacio; de lo contrario la mano
+                    perdería su verdadera posición, y no se lograrían los adelantos que nos
+                    proponemos obtener. Pero cuando baja la pluma, que es en el movimiento de
+                    derecha á izquierda, se ejecutará por el de los tres dedos superiores, quedando
+                    parados en aquel momento los dos inferiores.” Here normalized to modern
+                    spelling. </note>
+            </div>
+
+            <pb n="8" facs="#page6"/>
+            <fw type="runningHead" place="top">ESCRITURA INGLESA.</fw>
+            <cb n="1"/>
+
+
+            <!-- Primera columna -->
+            <div type="chapter" xml:id="part6">
+
+                <p>
+                    <choice>
+                        <sic>gundo,</sic>
+                        <corr>segundo,</corr>
+                    </choice> en particular si las <choice>
+                        <sic>ma-<lb/>yúsculas</sic>
+                        <corr>mayúsculas</corr>
+                    </choice> no son de tamaño, grande. No es <choice>
+                        <sic>necesa-<lb/>rio</sic>
+                        <corr>necesario</corr>
+                    </choice> que se copien servilmente, porque las curvas pueden ser mas ó <choice>
+                        <sic>me-<lb/>nos</sic>
+                        <corr>menos</corr>
+                    </choice> prolongadas, basta que tengan el mayor paralelismo posible, y con este
+                    requisito cualquiera mayúscula parecerá elegante. Cuando una curva no sigue bien
+                    su línea se llama curva rota ó perdida. El primer trazo sirve para la A M N, y
+                    es indiferente emplear cualquier movimiento. El segundo <choice>
+                        <sic>tra-<lb/>zo</sic>
+                        <corr>trazo</corr>
+                    </choice> se emplea para las mismas letras; debe hacerse con el movimiento de la
+                    muñeca. Con el mismo se efectúa el tercer rudimento ó sea palo magistral, y como
+                    figura en la mayor parte del alfabeto —esto es en la B, D, F, H, J, K, L, P, R,
+                    S, T, Y, y en parte de la G y X— debe estudiarse con <choice>
+                        <sic>mu-<lb/>cho</sic>
+                        <corr>mucho</corr>
+                    </choice> cuidado, pues que de él depende la graciosa forma de dichas letras. En
+                    la letra corrida es muy elegante formar de simple perfil el dicho trazo
+                    magistral, cargando bastante la espiral. Para los demás rudimentos bastará solo
+                    la imitación; téngase empero presente que las mayúsculas <choice>
+                        <sic>ecsigen</sic>
+                        <corr>exigen</corr>
+                    </choice> mucha soltura. Cuando se hayan practicado los principios, ejercítense
+                    las <choice>
+                        <sic>ma-<lb/>yúsculas</sic>
+                        <corr>mayúsculas</corr>
+                    </choice> que pueden unirse con la m, cuyo final servirá para enlazar el
+                    principio de la mayúscula que debe repetirse, conforme á lo que se tiene dicho
+                    en las precedentes lecciones. Esta práctica se efectuará hasta donde alcance sin
+                    violencia el movimiento de la muñeca. Después se hace lo <choice>
+                        <sic>mis-<lb/>mo</sic>
+                        <corr>mismo</corr>
+                    </choice> con la B y otro tanto con las demás; luego se copian tal como se
+                    presentan en el modelo, haciendo la tercera parte del renglón sin levantar la
+                    pluma. En cuanto á las otras mayúsculas que no pueden juntarse se repetirá la
+                    misma hasta que salga bien. </p>
+
+                <p> Como ya anteriormente se ha hecho el alfabeto minúsculo, y en la práctica de las
+                    mayúsculas se habrá adquirido soltura, podráse ejercitar el <choice>
+                        <sic>úl-<lb/>timo</sic>
+                        <corr>último</corr>
+                    </choice> renglón tal como está, dando á la «que liga» el movimiento del brazo á
+                    fin de que se pueda ejecutar todo el renglón sin levantar la pluma. La
+                    repetición de cada ejercicio de la lámina 9 facilita grande soltura, con tal que
+                    se ejecute sin levantar la pluma hasta el <choice>
+                        <sic>estremo</sic>
+                        <corr>extremo</corr>
+                    </choice> del papel. </p>
+
+                <!-- Sección de “Láminas 10–20”; continúa en la segunda columna -->
+                <div type="section" xml:id="laminas-10-20">
+                    <head>LÁMINAS 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.</head>
+                    <p>Estas láminas que son resultado de las lecciones anteriores, no necesitan</p>
+
+                    <!-- Segunda columna -->
+                    <cb n="2"/>
+
+                    <p>
+                        <choice>
+                            <sic>esplicarse</sic>
+                            <corr>explicarse</corr>
+                        </choice>. Basta repetir muchas veces el mismo renglón, solo los modelos de
+                        N° 18 y 19 podrán copiarse tal como se presentan. En el tamaño de la letra
+                        de la lámina 10 se acostumbran hacer cerradas la parte superior de la b, h,
+                        k, l, <choice>
+                            <sic>masen</sic>
+                            <corr>más en</corr>
+                        </choice> el grandor de la del N° 15 es indiferente que estén abiertas ó
+                        cerradas; pero en letra pequeña se usan abiertas. La d se forma siempre
+                        cerrada. Para los números bastará la imitación. </p>
+
+                    <p> La lámina 20 se presenta como modelo de letra corrida, obsérvese que por
+                        hacerse con mayor rapidez resultan algo mayores sus distancias. Usase
+                        enlazar las palabras por sus letras finales, dejando cierta distancia para
+                        distinguir las dicciones. Cuando se haya practicado todo el método, vuelva
+                        el discípulo á hacer un repaso general, de lo que sacará mas utilidad que si
+                        continuase á escribir siempre letra corrida. </p>
+                </div>
+
+                <div type="section" xml:id="laminas-21-22">
+                    <head>LÁMINAS 21, 22.</head>
+                    <p> Estas dos láminas contienen un alfabeto mayúsculo de rasgo, del cual hasta
+                        el día nadie se había ocupado. Estas letras se ejecutan con el movimiento de
+                        todo el brazo ó bien á pulso, y solo podrán hacerse con el de la muñeca,
+                        cuando se reduzcan á un tercio de su tamaño. </p>
+                </div>
+
+                <div type="section" xml:id="lamina-24">
+                    <head>LÁMINA 24.</head>
+                    <p> Como las mayúsculas tienen una construcción caprichosa, se han trazado en
+                        esta lámina con variedad de formas, a fin de que el discípulo pueda elegir
+                        la que más le plazca. </p>
+                </div>
+
+                <div type="section" xml:id="lamina-25">
+                    <head>LÁMINA 25.</head>
+                    <p> (CURSIVA) Escritura italiana. Esta letra hace muy buen efecto; pero como se
+                        le deben añadir ciertos golpes de pluma, no corre con la velocidad de la
+                        inglesa. Es más estrecha que esta, y las mayúsculas en principio de dicción
+                        se ejecutan tomando la pluma en posición del rasgueo. (Véase la lámina y el
+                        tratado del arte de rasguear). </p>
+                </div>
+
+            </div>
+
+            <div type="plate" xml:id="pdf13-p7">
+                <pb n="[1]" facs="#page7"/>
+                <p rend="title">Curso de caligrafía inglesa</p>
+
+                <figure>
+                    <figDesc>Lámina ornamental con textos dispuestos en forma artística y rodeados
+                        de filigranas.</figDesc>
+                    <ab rend="ornament">CURSO DE CALIGRAFÍA</ab>
+                    <ab rend="ornament">INGLESA</ab>
+                    <ab>Para uso de las Escuelas</ab>
+                    <ab>Método superior á cuantos se han publicado hasta el presente</ab>
+                    <ab>Contiene elementos que facilitarán escribir bien hasta al menos capaz</ab>
+                    <ab>Inventado escrito y publicado para estímulo de la juventud</ab>
+                    <ab>Por Ramón Stirling</ab>
+                    <ab>En Barcelona</ab>
+                    <ab rend="bottom">Véndese en casa del autor</ab>
+                </figure>
+            </div>
+
+            <div type="plate" xml:id="p13-plate-10">
+                <pb n="10" facs="#page8"/>
+
+                <figure>
+                    <graphic url="22.pdf"/>
+                    <figDesc>Calligraphy model (English round hand) with flourishes; scan includes
+                        the facing blank page.</figDesc>
+                </figure>
+
+                <lg type="copybook" rend="calligraphy">
+                    <l>Arte de escribir por reglas</l>
+                    <l>Bien harás si te aplicas</l>
+                    <l>Celebra las acciones virtuosas</l>
+                    <l>Da al pobre y serás feliz</l>
+                    <l>Engrándecete por tu mérito</l>
+                </lg>
+
+                <fw type="imprint" place="bottom">Grabado por Giraud.</fw>
+
+            </div>
+
+            <div type="plate" xml:id="p13-plate-11">
+                <pb n="11" facs="#page9"/>
+
+                <figure>
+                    <graphic url="23.pdf"/>
+                    <figDesc>Calligraphy model; scan includes the facing blank page.</figDesc>
+                </figure>
+
+                <lg type="copybook" rend="calligraphy">
+                    <l><unclear cert="low">Feliz es el que cree solo</unclear></l>
+                    <l><unclear cert="low">Gozarás mucho si haces bien</unclear></l>
+                    <l>Hombre ocioso no gana</l>
+                    <l><unclear cert="low">Imita a José y te lo daré</unclear></l>
+                    <l><unclear cert="low">[final line with flourish]</unclear></l>
+                </lg>
+
+                <fw type="imprint" place="bottom">Grabado por Giraud.</fw>
+
+            </div>
+
+            <div type="plate" xml:id="p13-plate-12">
+                <pb n="12" facs="#page10"/>
+
+                <figure>
+                    <graphic url="24.pdf"/>
+                    <figDesc>Calligraphy model; scan includes the facing blank page.</figDesc>
+                </figure>
+
+                <lg type="copybook" rend="calligraphy">
+                    <l>Lorenzo era mi <choice>
+                            <orig>consolacion</orig>
+                            <reg>consolación</reg>
+                        </choice></l>
+                    <l>Madrid es nuestra capital</l>
+                    <l>Nadie es profeta en su patria</l>
+                    <l>Obedece y <choice>
+                            <orig>seras</orig>
+                            <reg>serás</reg>
+                        </choice> respetado</l>
+                    <l>Piensa lo que vayas a decir</l>
+                </lg>
+
+
+                <fw type="imprint" place="bottom">Escrito y publicado por Stirling; grabado por
+                    Giraud.</fw>
+
+            </div>
+        </body>
+
+        <back xml:lang="en">
+            <div type="bibliography" xml:id="refs">
+                <head>References</head>
+                <listBibl>
+                    <bibl xml:id="britannica-copybooks">
+                        <title level="a">Writing manuals and copybooks</title>
+                        <title level="m">Encyclopaedia Britannica</title>
+                        <idno type="uri">https://www.britannica.com/topic/copybook</idno>
+                    </bibl>
+
+                    <bibl xml:id="pennavolans-2020">
+                        <author>Sybille van Zuylen</author>
+                        <title>Pennavolans – European copybooks overview (19th–20th c.)</title>
+                        <idno type="uri">https://pennavolans.com/19th-century-europe/</idno>
+                        <date when="2020">2020</date>
+                    </bibl>
+
+                    <bibl xml:id="britannica-revival">
+                        <title level="a">Revival of calligraphy</title>
+                        <title level="m">Encyclopaedia Britannica</title>
+                    </bibl>
+
+                    <bibl xml:id="mec-ensenanza">
+                        <author>Ministerio de Educación y Formación Profesional</author>
+                        <title>Enseñanza de la caligrafía o el arte de escribir</title>
+                        <idno type="uri"
+                            >https://www.educacionfpydeportes.gob.es/biblioteca-central/blog/2023/diciembre/ensenanza-caligrafia.html</idno>
+                    </bibl>
+
+                    <bibl xml:id="caruso2019">
+                        <author>Marcelo Caruso</author>
+                        <title level="a">“Letra inglesa”: educators, teachers, and the quest for
+                            identity in the Hispanic world (1820–1860)</title>
+                        <title level="j">Paedagogica Historica</title>
+                        <date when="2019"/>
+                        <idno type="doi">10.1080/00309230.2019.1622575</idno>
+                    </bibl>
+
+                </listBibl>
+            </div>
+        </back>
+
+
+
+
+
+
+    </text>
+</TEI>

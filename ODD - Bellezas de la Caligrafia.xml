@@ -1,0 +1,113 @@
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_odds.rng"
+  type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>ODD — Bellezas de la caligrafía (Stirling)</title>
+                <author>Rocio Castro Pinto</author>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>Digital Edition Seminar</publisher>
+                <pubPlace>Göttingen</pubPlace>
+                <date when="2025-08">August 2025</date>
+                <availability status="free">
+                    <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
+                </availability>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Customization of TEI P5 for the digital edition of Ramón Stirling’s
+                    <title>Bellezas de la caligrafía</title>. Uses the full TEI module with a small processing model.</p>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+
+    <text>
+        <body>
+
+            <!-- Schema and processing Model (full TEI, with minor changes) -->
+            <schemaSpec ident="stirling-odd">
+                <moduleRef key="tei"/>
+
+                <!-- rendition registry usable from the TEI with rendition="#r-…" -->
+                <outputRendition xml:id="r-bold"   style="font-weight:bold;"/>
+                <outputRendition xml:id="r-title"  style="font-weight:bold;font-size:120%;"/>
+                <outputRendition xml:id="r-orn"    style="font-variant:small-caps;"/>
+                <outputRendition xml:id="r-bottom" style="display:block;margin-top:0.6rem;font-size:90%;"/>
+                <outputRendition xml:id="r-callig" style="letter-spacing:.02em;"/>
+
+                <!-- Always show figure captions (figDesc), even if there is no image -->
+                <elementSpec ident="figure" mode="change">
+                    <model behaviour="figure">
+                        <param name="showDesc" value="always"/>
+                    </model>
+                    <remarks><p>Ensure plate descriptions (<gi>figDesc</gi>) are always visible.</p></remarks>
+                </elementSpec>
+
+                <!-- Treat <ab> as a block  -->
+                <elementSpec ident="ab" mode="change">
+                    <model behaviour="block"/>
+                    <remarks><p>Display anonymous blocks as their own paragraphs.</p></remarks>
+                </elementSpec>
+
+
+                <elementSpec ident="pb" mode="change">
+                    <model behaviour="milestone">
+                        <param name="unit"  value="page"/>
+                        <param name="place" value="inline"/>
+                    </model>
+                    <remarks><p>Render page break markers (use @n if present).</p></remarks>
+                </elementSpec>
+
+
+                <elementSpec ident="cb" mode="change">
+                    <model behaviour="milestone">
+                        <param name="unit"  value="column"/>
+                        <param name="place" value="inline"/>
+                    </model>
+                    <remarks><p>Render column break markers.</p></remarks>
+                </elementSpec>
+
+
+                <elementSpec ident="fw" mode="change">
+                    <model behaviour="inline"/>
+                    <remarks><p>Treat page furniture as inline; style via CSS or renditions (e.g., <code>#r-bottom</code>).</p></remarks>
+                </elementSpec>
+
+
+                <elementSpec ident="note" mode="change">
+                    <model behaviour="note">
+                        <param name="place" value="foot"/>
+                    </model>
+                    <remarks><p>Notes with @place="foot" appear as footnotes.</p></remarks>
+                </elementSpec>
+
+
+                <elementSpec ident="choice" mode="change">
+                    <model behaviour="alternate">
+                        <param name="use"      value="reg corr"/>
+                        <param name="fallback" value="orig sic"/>
+                    </model>
+                    <remarks><p>Display <gi>reg</gi>/<gi>corr</gi> by default; originals remain available.</p></remarks>
+                </elementSpec>
+            </schemaSpec>
+
+            <div type="documentation">
+                <head>Editorial &amp; Technical Notes for the ODD</head>
+                <p><hi rendition="#r-bold">Scope.</hi> This ODD keeps the full TEI vocabulary and defines
+                    a small processing model for elements actually used in the edition.</p>
+                <p><hi rendition="#r-bold">Layout.</hi> <gi>pb</gi> and <gi>cb</gi> are visible as inline
+                    milestones and link to facsimiles via <att>facs</att>. <gi>ab</gi> is block-level for
+                    ornamental headings. <gi>fw</gi> is inline furniture (imprints, running heads).</p>
+                <p><hi rendition="#r-bold">Normalization.</hi> In <gi>choice</gi>, normalized forms
+                    (<gi>reg</gi>/<gi>corr</gi>) are shown by default; <gi>orig</gi>/<gi>sic</gi> are available
+                    as alternates.</p>
+                <p><hi rendition="#r-bold">Renditions.</hi> Use the registry above via the
+                    <att>rendition</att> attribute, e.g. <code>&lt;hi rendition="#r-bold"&gt;…&lt;/hi&gt;</code>.
+                    Available IDs: <code>#r-bold</code>, <code>#r-title</code>, <code>#r-orn</code>,
+                    <code>#r-bottom</code>, <code>#r-callig</code>.</p>
+            </div>
+
+        </body>
+    </text>
+</TEI>
