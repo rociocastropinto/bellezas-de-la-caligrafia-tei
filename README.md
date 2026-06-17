@@ -1,4 +1,4 @@
-# Bellezas de la Caligrafía — TEI Digital Edition
+# Bellezas de la Caligrafía: TEI Digital Edition
 
 A scholarly digital edition of selected pages from Ramón Stirling's *Bellezas de la caligrafía* (1844), produced as part of the M.A. Digital Humanities programme at Georg-Augustus-Universität Göttingen.
 
@@ -79,10 +79,10 @@ java -jar saxon.jar -s:index.xml -xsl:tei/stylesheet/html5/html5.xsl -o:index.ht
 
 ## Author
 
-**Rocío Castro Pinto**  
-M.A. Digital Humanities (Computational Social Sciences)  
+**Rocio Castro Pinto**  
+M.A. Digital Humanities 
 Georg-Augustus-Universität Göttingen · 2025  
-[linkedin.com/in/rociocastropinto](https://linkedin.com/in/rociocastropinto)
+
 
 ---
 
